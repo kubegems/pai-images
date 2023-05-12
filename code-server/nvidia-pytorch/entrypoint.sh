@@ -2,7 +2,7 @@
 
 APPNAME=${APPNAME:-kubegems-pai}
 TITLE=${TITLE:-kubegems-pai-dev-tool}
-DEFAULT_WORKSPACE=${DEFAULT_WORKSPAC:-/data}
+DEFAULT_WORKSPACE=${DEFAULT_WORKSPACE:-/data}
 
 code-server \
     --bind-addr 0.0.0.0:10086 \
