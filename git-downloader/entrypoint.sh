@@ -1,0 +1,31 @@
+#!/bin/sh
+
+set -e
+set -x
+
+repo=$1
+revision=$2
+dest=$3
+
+if [ -z "$repo" ]; then
+    echo "Usage: $0 <repo> [revision] [dest]"
+    exit 1
+fi
+if [ -z "$revision" ]; then
+    revision=$(git ls-remote "$repo" HEAD | cut -f1)
+else
+    revision=$(git ls-remote "$repo" "$revision" | cut -f1)
+fi
+if [ -z "$dest" ]; then
+    dest=.
+fi
+echo "Downloading $repo#$revision to $dest"
+git init "$dest"
+cd "$dest"
+git remote add origin "$repo" || git remote set-url origin "$repo"
+git fetch --depth 1 --force origin "$revision" 
+git checkout -f "$revision"
+if command -v git-lfs; then
+    git lfs fetch origin "$revision"
+    git lfs checkout
+fi
