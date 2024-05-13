@@ -26,8 +26,8 @@ def try_patch_back_metadata(name: str, repo_type: str = "model", token: str = No
         "language": info.cardData.get("language", None),
         "inference": info.cardData.get("inference", None),
         "license": info.cardData.get("license", None),
-        "pipeline_tag": info.pipeline_tag,
-        "model_type": info.config.get("model_type", None),
+        # "pipeline_tag": info.pipeline_tag,
+        # "model_type": repo_type if info.config is None else info.config.get("model_type", None),
     }
 
     config.load_kube_config()
