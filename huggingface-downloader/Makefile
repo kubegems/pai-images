@@ -1,0 +1,5 @@
+huggingface-downloader:
+	docker buildx build \
+	--platform=linux/amd64,linux/arm64  \
+	-t registry.cn-beijing.aliyuncs.com/kubegems/huggingface-downloader:latest \
+	--push .

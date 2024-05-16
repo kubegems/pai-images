@@ -1,4 +1,5 @@
-FROM python:3.11
-RUN pip install datasets huggingface_hub kubernetes
-COPY entrypoint.py /entrypoint.py
-ENTRYPOINT [ "/entrypoint.py" ]
+# syntax=docker/dockerfile:1
+FROM docker.io/alpine/git
+ARG TARGETOS TARGETARCH
+COPY entrypoint.sh /entrypoint.sh
+ENTRYPOINT [ "/entrypoint.sh" ]
