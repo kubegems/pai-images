@@ -1,3 +1,7 @@
-FROM tensorflow/tensorflow:2.12.0
-
-RUN pip install protobuf==3.20.0
+FROM ubuntu:20.04
+RUN apt update && \
+    apt install -y python3 python3-pip && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+RUN pip install tensorboard==2.14.0 six && \
+    rm -rf /root/.cache/ 
