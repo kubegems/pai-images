@@ -1,0 +1,15 @@
+# syntax=docker/dockerfile:1
+FROM ubuntu:20.04
+COPY conda.sh /conda.sh
+RUN chmod +x /conda.sh
+RUN apt-get update && \
+    apt-get install -y wget bzip2 gcc make && \
+    rm -rf /var/lib/apt/lists/*
+RUN wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh -O /tmp/miniconda.sh && \
+    bash /tmp/miniconda.sh -bfp /usr/local && rm -rf /tmp/miniconda.sh
+ENV PATH=/usr/local/miniconda3/bin:$PATH
+RUN conda config --add default_channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main
+RUN conda config --add default_channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free
+RUN conda config --add default_channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r
+RUN conda config --set show_channel_urls yes
+CMD [/bin/bash]
