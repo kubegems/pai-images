@@ -1,8 +1,8 @@
 #!/bin/sh
-set -eu
+set -e
 
 APPNAME=${APPNAME:-"XPAI VsCode"}
-TITLE=${TITLE:-"欢迎使用XPAI Code Server 服务！👋"}
+TITLE=${TITLE:-"欢迎使用XPAI交互式建模服务！👋"}
 DEFAULT_WORKSPACE=${DEFAULT_WORKSPACE:-/data}
 
 
@@ -30,7 +30,7 @@ if [ -d "${ENTRYPOINTD}" ]; then
 fi
 
 AUTH="--auth none"
-if [ ! -z $PASSWORD ];then
+if [ -n $PASSWORD ];then
     AUTH="--auth password"
 fi
 
