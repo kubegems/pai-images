@@ -1,7 +1,6 @@
 #!/bin/bash
 
-# 添加值
-REPO=${REPO}
+REPO=${REPO:-"kubegems/"}
 
 docker build \
     --build-arg CANN_KERNEL_URL="https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%208.0.RC1/Ascend-cann-kernels-910b_8.0.RC1_linux.run" \
