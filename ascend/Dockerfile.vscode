@@ -1,0 +1,13 @@
+ARG BASE_IMG
+FROM ${BASE_IMG}
+
+RUN apt install -y curl
+COPY ./scripts /init-scripts
+
+RUN /bin/bash /init-scripts/install-conda.sh
+ENV PATH="${PATH}:/root/miniconda3/bin"
+
+RUN /bin/bash /init-scripts/install-code-server.sh
+
+COPY entrypoint.sh /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]

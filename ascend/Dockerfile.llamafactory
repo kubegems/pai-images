@@ -1,0 +1,12 @@
+ARG BASE_IMG
+FROM ${BASE_IMG}
+
+RUN apt update && apt install -y vim libssl-dev git git-lfs gnutls-bin libaio-dev
+
+RUN git config --global http.sslVerify false && git config --global http.postBuffer 1048576000
+
+WORKDIR /root
+
+RUN git clone --depth 1 https://github.com/hiyouga/LLaMA-Factory.git && cd LLaMA-Factory &&  pip install -e .[torch,metrics] -i https://mirrors.cloud.tencent.com/pypi/simple
+
+RUN pip install deepspeed -i https://mirrors.cloud.tencent.com/pypi/simple
