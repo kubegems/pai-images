@@ -1,0 +1,11 @@
+FROM alpine/git as source
+ARG LLAMA_FACTORY_VERSION
+RUN git clone --single-branch --branch=${LLAMA_FACTORY_VERSION} https://github.com/hiyouga/LLaMA-Factory.git /app
+
+FROM registry.cn-beijing.aliyuncs.com/kubegems/ascend-base:ubuntu2004-py39-cann8
+WORKDIR /app
+COPY --from=source  /app /app
+RUN pip install --no-cache-dir -e .[torch,deepspeed,metrics,bitsandbytes,qwen,tensorboardx] -i https://mirrors.cloud.tencent.com/pypi/simple
+VOLUME [ "/root/.cache/huggingface/", "/app/data", "/app/output" ]
+COPY entrypoint-ascend.sh /entrypoint.sh
+CMD /entrypoint.sh
