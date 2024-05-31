@@ -7,5 +7,5 @@ WORKDIR /app
 COPY --from=source  /app /app
 RUN pip install --no-cache-dir -e .[deepspeed,metrics,bitsandbytes,qwen,tensorboardx] -i https://mirrors.cloud.tencent.com/pypi/simple
 VOLUME [ "/root/.cache/huggingface/", "/app/data", "/app/output" ]
-COPY entrypoint-ngc.sh /entrypoint.sh
-CMD /entrypoint.sh
+COPY entrypoint.nvidia.sh /usr/bin/entrypoint.sh
+ENTRYPOINT ["/usr/bin/entrypoint.sh"]

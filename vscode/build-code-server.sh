@@ -1,3 +1,4 @@
+# this script is archived
 #!/bin/bash
 
 

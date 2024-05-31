@@ -9,5 +9,6 @@ ENV PATH="${PATH}:/root/miniconda3/bin"
 
 RUN /bin/bash /init-scripts/install-code-server.sh
 
+ENV LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver
 COPY entrypoint.sh /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
