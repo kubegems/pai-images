@@ -12,7 +12,7 @@ if [ -z "$repo" ]; then
     exit 1
 fi
 if [ -z "$revision" ]; then
-    revision=$(git ls-remote "$repo" HEAD | cut -f1)
+    revision=$(git ls-remote "$repo" HEAD | head -n 1 | cut -f1 | head -n 1)
 else
     revision=$(git ls-remote "$repo" "$revision" | cut -f1)
 fi
