@@ -1,11 +1,19 @@
-FROM alpine/git as source
-ARG LLAMA_FACTORY_VERSION
-RUN git clone --single-branch --branch=${LLAMA_FACTORY_VERSION} https://github.com/hiyouga/LLaMA-Factory.git /app
+#FROM bitnami/git:latest as source
+#ARG LLAMA_FACTORY_VERSION
+#RUN git clone --single-branch --branch=${LLAMA_FACTORY_VERSION} https://github.com/hiyouga/LLaMA-Factory.git /app
 
 FROM nvcr.io/nvidia/pytorch:24.01-py3
 WORKDIR /app
-COPY --from=source  /app /app
-RUN pip install --no-cache-dir -e .[deepspeed,metrics,bitsandbytes,qwen,tensorboardx] -i https://mirrors.cloud.tencent.com/pypi/simple
+# 手动下载代码
+#COPY --from=source  /app /app
+COPY LLaMA-Factory  /app
+RUN apt update && \
+    apt install -y openssh-server pdsh && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* && \
+    chown root.root /usr/lib 
+RUN pip install --no-cache-dir -e .[deepspeed,metrics,bitsandbytes,qwen,tensorboardx] && \
+    pip install --no-cache-dir protobuf==3.20.* pandas==2.2.2
 VOLUME [ "/root/.cache/huggingface/", "/app/data", "/app/output" ]
 COPY entrypoint.nvidia.sh /usr/bin/entrypoint.sh
 ENTRYPOINT ["/usr/bin/entrypoint.sh"]

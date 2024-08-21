@@ -1,14 +1,17 @@
 ARG BASE_IMG
 ARG LLAMA_FACTORY_VERSION
 
-FROM alpine/git as source
-ARG LLAMA_FACTORY_VERSION
-RUN git config --global http.sslVerify false && git config --global http.postBuffer 1048576000 && \
-    git clone --single-branch --branch=${LLAMA_FACTORY_VERSION} https://github.com/hiyouga/LLaMA-Factory.git /app
+#FROM alpine/git as source
+#ARG LLAMA_FACTORY_VERSION
+#RUN git config --global http.sslVerify false && git config --global http.postBuffer 1048576000 && \
+#    git clone --single-branch --branch=${LLAMA_FACTORY_VERSION} https://github.com/hiyouga/LLaMA-Factory.git /app
 
 FROM ${BASE_IMG}
-COPY --from=source  /app /app
+#COPY --from=source  /app /app
+COPY LLaMA-Factory  /app
 WORKDIR /app
-RUN pip install --no-cache-dir -e .[torch,metrics] deepspeed tensorboardx -i https://mirrors.cloud.tencent.com/pypi/simple
+RUN apt update && apt install -y openssh-server pdsh && chown root.root /usr/lib && apt-get clean && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir -e .[torch,metrics] deepspeed tensorboardx -i https://mirrors.cloud.tencent.com/pypi/simple && \
+    pip install --no-cache-dir protobuf==3.20.* pandas==2.2.2
 COPY entrypoint.ascend.sh /usr/bin/entrypoint.sh
 ENTRYPOINT ["/usr/bin/entrypoint.sh"]
