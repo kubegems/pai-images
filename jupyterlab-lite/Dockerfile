@@ -3,7 +3,7 @@ RUN apt update && \
     apt install -y dumb-init && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
-RUN pip install elyra jupyter-lsp jupyterlab-sparkmonitor jupyterlab-system-monitor  && \
+RUN pip install --no-cache-dir elyra jupyter-lsp jupyterlab-sparkmonitor jupyterlab-system-monitor  -i https://mirrors.cloud.tencent.com/pypi/simple && \
     rm -rf /root/.cache/ 
 COPY entrypoint.sh /usr/bin/entrypoint.sh
 VOLUME /data

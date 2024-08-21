@@ -1,7 +1,8 @@
 ARG BASE_IMG
 FROM ${BASE_IMG}
 
-RUN apt install -y curl dumb-init && \
+RUN apt update && \
+    apt install -y curl dumb-init python3-pip && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
@@ -9,7 +10,9 @@ COPY ./scripts /init-scripts
 RUN /bin/bash /init-scripts/install-conda.sh
 ENV PATH="${PATH}:/root/miniconda3/bin"
 
-RUN pip install elyra jupyter-lsp jupyterlab-sparkmonitor jupyterlab-system-monitor  && \
+RUN pip install --upgrade pip -i https://mirrors.cloud.tencent.com/pypi/simple && \
+    pip cache purge && \
+    pip install --no-cache-dir --default-timeout=1000 elyra jupyter-lsp jupyterlab-sparkmonitor jupyterlab-system-monitor && \
     rm -rf /root/.cache/ 
 
 VOLUME /data
