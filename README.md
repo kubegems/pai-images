@@ -21,3 +21,5 @@ This repository contains the Dockerfiles for the images used in the [PAI](https:
 ```sh
 make
 ```
+
+> 使用docker buildx ls如果没有arm平台，需手动安装 apt install -y qemu-user-static binfmt-support
