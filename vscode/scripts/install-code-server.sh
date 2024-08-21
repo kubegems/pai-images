@@ -7,7 +7,7 @@ else
 fi
 
 code-server --install-extension njzy.stats-bar && \
-code-server --install-extension ms-python.python && \
+code-server --install-extension ms-python.python 
 #code-server --install-extension ms-toolsai.jupyter-renderers && \
 #code-server --install-extension ms-toolsai.jupyter-keymap && \
 #code-server --install-extension ms-toolsai.vscode-jupyter-cell-tags && \

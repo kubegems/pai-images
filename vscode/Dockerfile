@@ -1,7 +1,7 @@
 ARG BASE_IMG
 FROM ${BASE_IMG}
 
-RUN apt install -y curl
+RUN apt update && apt install -y curl && apt-get clean && rm -rf /var/lib/apt/lists/*
 COPY ./scripts /init-scripts
 
 RUN /bin/bash /init-scripts/install-conda.sh
