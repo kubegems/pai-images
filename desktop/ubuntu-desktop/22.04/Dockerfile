@@ -76,8 +76,8 @@ RUN apt-get update && apt-get install -y pulseaudio && mkdir -p /var/run/dbus &&
     rm -rf /var/lib/apt/lists/*
 
 ## Install nomachine
-RUN bash /docker_config/install_nomachine.sh &&\
-    groupmod -g 2000 nx 
+#RUN bash /docker_config/install_nomachine.sh &&\
+#    groupmod -g 2000 nx 
 
 ## Install kasmvnc
 RUN bash /docker_config/install_kasmvnc.sh &&\
