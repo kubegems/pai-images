@@ -4,8 +4,8 @@
 
 FROM nvcr.io/nvidia/pytorch:24.01-py3
 WORKDIR /app
-# 手动下载代码
 #COPY --from=source  /app /app
+# 手动下载代码
 COPY LLaMA-Factory  /app
 RUN apt update && \
     apt install -y openssh-server pdsh && \
