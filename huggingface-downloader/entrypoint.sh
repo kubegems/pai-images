@@ -13,3 +13,7 @@ if command -v git-lfs; then
     git lfs checkout
 fi
 echo "Download Complete"
+# Remove the .git directory to make it a clean copy without Git metadata
+rm -rf .git
+
+echo "Removed .git directory. The code is now a clean working copy."
