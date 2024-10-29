@@ -1,18 +1,8 @@
-amd64:
+VERSION=v0.0.4
+build:
 	docker buildx build \
-	--platform=linux/amd64   \
-	-t registry.cn-beijing.aliyuncs.com/kubegems/anaconda3-amd:v0.0.3 \
-	-f Dockerfile.amd \
+	--platform=linux/amd64,linux/arm64   \
+	-t registry.cn-beijing.aliyuncs.com/kubegems/anaconda3:${VERSION} \
+	-t docker.io/xiaoshiai/anaconda3:${VERSION} \
+	-f Dockerfile \
 	--push .
-
-arm64:
-	docker buildx build \
-	--platform=linux/arm64   \
-	-t registry.cn-beijing.aliyuncs.com/kubegems/anaconda3-arm:v0.0.3 \
-	-f Dockerfile.arm \
-	--push .
-
-all: amd64 arm64
-	docker buildx imagetools create -t registry.cn-beijing.aliyuncs.com/kubegems/anaconda3:v0.0.3 \
-	registry.cn-beijing.aliyuncs.com/kubegems/anaconda3-arm:v0.0.3 \
-	registry.cn-beijing.aliyuncs.com/kubegems/anaconda3-amd:v0.0.3
