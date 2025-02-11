@@ -24,6 +24,8 @@ git init "$dest"
 cd "$dest"
 git remote add origin "$repo" || git remote set-url origin "$repo"
 git fetch --depth 1 --force origin "$revision" 
+# remove .git/index.lock if it exists
+rm -f .git/index.lock
 git checkout -f "$revision"
 if command -v git-lfs; then
     git lfs fetch origin "$revision"
