@@ -5,7 +5,7 @@ RUN apt update && apt install -y curl && apt-get clean && rm -rf /var/lib/apt/li
 COPY ./scripts /init-scripts
 
 RUN /bin/bash /init-scripts/install-conda.sh
-ENV PATH="${PATH}:/root/miniconda3/bin"
+ENV PATH="${PATH}:/root/anaconda3/bin"
 
 RUN /bin/bash /init-scripts/install-code-server.sh
 
