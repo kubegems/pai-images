@@ -2,8 +2,11 @@
 #ARG LLAMA_FACTORY_VERSION
 #RUN git clone --single-branch --branch=${LLAMA_FACTORY_VERSION} https://github.com/hiyouga/LLaMA-Factory.git /app
 
-FROM nvcr.io/nvidia/pytorch:24.01-py3
+FROM nvcr.io/nvidia/pytorch:24.02-py3
 WORKDIR /app
+ENV MAX_JOBS=4
+ENV FLASH_ATTENTION_FORCE_BUILD=TRUE
+ENV VLLM_WORKER_MULTIPROC_METHOD=spawn
 #COPY --from=source  /app /app
 # 手动下载代码
 COPY LLaMA-Factory  /app
@@ -12,8 +15,9 @@ RUN apt update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* && \
     chown root.root /usr/lib 
-RUN pip install --no-cache-dir -e .[deepspeed,metrics,bitsandbytes,qwen,tensorboardx] && \
-    pip install --no-cache-dir protobuf==3.20.* pandas==2.2.2
+RUN pip install --no-cache-dir -e .[deepspeed,metrics,bitsandbytes,qwen,hqq,tensorboardx,unsloth] && \
+    pip install --no-cache-dir deepspeed[1bit_adam] protobuf==3.20.* pandas==2.2.2 && \
+    pip install --no-cache-dir https://github.com/NetEase-FuXi/EETQ/releases/download/v1.0.1/EETQ-1.0.1-cp310-cp310-linux_x86_64.whl 
 VOLUME [ "/root/.cache/huggingface/", "/app/data", "/app/output" ]
 COPY entrypoint.nvidia.sh /usr/bin/entrypoint.sh
 ENTRYPOINT ["/usr/bin/entrypoint.sh"]

@@ -1,0 +1,623 @@
+type: object
+properties:
+    train:
+        type: object
+        title: 训练配置
+        properties:
+            model:
+                type: string
+                title: 模型
+                x-order: 11
+                x-remote-enum:
+                    tab:
+                        items:
+                            - 
+                                description: LLAMA 系列模型
+                                title: LLAMA
+                                x-remote-enum:
+                                    table:
+                                        columns:
+                                            - 
+                                                jsonPath: $.displayName
+                                                type: string
+                                            - 
+                                                jsonPath: $.description
+                                                type: string
+                                        http:
+                                            jsonPath: $.data.list
+                                            url: '/api/v1/pai/tenants/{.tenant}/regions/{.region}/modelsets?page=1&size=1000&search=llama'
+                                        key: $.name
+                            - 
+                                description: 百川系列模型
+                                title: Baichuan
+                                x-remote-enum:
+                                    table:
+                                        columns:
+                                            - 
+                                                jsonPath: $.displayName
+                                                type: string
+                                            - 
+                                                jsonPath: $.description
+                                                type: string
+                                        http:
+                                            jsonPath: $.data.list
+                                            url: '/api/v1/pai/tenants/{.tenant}/regions/{.region}/modelsets?page=1&size=1000&search=baichuan'
+                                        key: $.name
+                            - 
+                                description: Mixtral大模型
+                                title: Mixtral
+                                x-remote-enum:
+                                    table:
+                                        columns:
+                                            - 
+                                                jsonPath: $.displayName
+                                                type: string
+                                            - 
+                                                jsonPath: $.description
+                                                type: string
+                                        http:
+                                            jsonPath: $.data.list
+                                            url: '/api/v1/pai/tenants/{.tenant}/regions/{.region}/modelsets?page=1&size=1000&search=mistralai'
+                                        key: $.name
+                            - 
+                                description: 千问系列模型
+                                title: Qwen
+                                x-remote-enum:
+                                    table:
+                                        columns:
+                                            - 
+                                                jsonPath: $.displayName
+                                                type: string
+                                            - 
+                                                jsonPath: $.description
+                                                type: string
+                                        http:
+                                            jsonPath: $.data.list
+                                            url: '/api/v1/pai/tenants/{.tenant}/regions/{.region}/modelsets?page=1&size=1000&search=qwen'
+                                        key: $.name
+                            - 
+                                description: ChatGLM系列模型
+                                title: ChatGLM
+                                x-remote-enum:
+                                    table:
+                                        columns:
+                                            - 
+                                                jsonPath: $.displayName
+                                                type: string
+                                            - 
+                                                jsonPath: $.description
+                                                type: string
+                                        http:
+                                            jsonPath: $.data.list
+                                            url: '/api/v1/pai/tenants/{.tenant}/regions/{.region}/modelsets?page=1&size=1000&search=chatglm'
+                                        key: $.name
+                            - 
+                                description: Bloom系列模型
+                                title: Bloomz
+                                x-remote-enum:
+                                    table:
+                                        columns:
+                                            - 
+                                                jsonPath: $.displayName
+                                                type: string
+                                            - 
+                                                jsonPath: $.description
+                                                type: string
+                                        http:
+                                            jsonPath: $.data.list
+                                            url: '/api/v1/pai/tenants/{.tenant}/regions/{.region}/modelsets?page=1&size=1000&search=bloomz'
+                                        key: $.name
+                            - 
+                                title: Custom
+                                x-remote-enum:
+                                    table:
+                                        columns:
+                                            - 
+                                                description: 模型名称
+                                                jsonPath: $.displayName
+                                                title: 名称
+                                                type: string
+                                            - 
+                                                description: 模型详情
+                                                jsonPath: $.description
+                                                title: 描述
+                                                type: string
+                                            - 
+                                                description: 是否公开
+                                                jsonPath: $.public
+                                                title: 公开
+                                                type: boolean
+                                        http:
+                                            jsonPath: $.data.list
+                                            url: '/api/v1/pai/tenants/{.tenant}/regions/{.region}/modelsets?page=1&size=1000'
+                                        key: $.name
+                        title: 模型版本
+            sku:
+                type: string
+                title: SKU规格
+                x-order: 12
+                x-remote-enum:
+                    table:
+                        columns:
+                            - 
+                                jsonPath: '$.resources[2].name'
+                                title: GPU
+                            - 
+                                jsonPath: '$.resources[2].resourceQuantity'
+                                title: GPU数量
+                            - 
+                                jsonPath: '$.resources[0].resourceQuantity'
+                                title: CPU
+                            - 
+                                jsonPath: '$.resources[1].resourceQuantity'
+                                title: 内存
+                            - 
+                                jsonPath: $.onSale
+                                title: 是否可用
+                                type: boolean
+                        http:
+                            jsonPath: $.data
+                            url: '/api/v1/pai/tenants/{.tenant}/regions/{.region}/sku-infos?resource-name=gpu'
+                        key: $.name
+                cols: 6
+            finetuning_type:
+                type: string
+                title: 微调方法(finetuning_type)
+                default: lora
+                enum:
+                    - lora
+                    - freeze
+                    - full
+                x-order: 13
+                render: radio
+            framework_type:
+                type: string
+                title: 训练框架(framework)
+                default: huggingface
+                enum:
+                    - huggingface
+                    - deepspeed
+                    - fsdp
+                    - megatron
+                x-order: 14
+                render: radio
+            deepspeed:
+                type: object
+                title: 'DeepSpeed是一个由Microsoft提供的分布式训练工具,旨在支持更大规模的模型和提供更多的优化策略和工具'
+                properties:
+                    zero_stage:
+                        type: integer
+                        title: 分布式训练阶段
+                        default: 2
+                        enum:
+                            - 0
+                            - 2
+                            - 3
+                        x-order: 1
+                        cols: 4
+                        x-enum:
+                            - 
+                                text: 0(优化器状态分区)
+                                value: 0
+                            - 
+                                text: 2(梯度划分)
+                                value: 2
+                            - 
+                                text: 3(参数划分)
+                                value: 3
+                    offload:
+                        description: Offload optimizer and parameter
+                        type: boolean
+                        title: 启用卸载(训练速度会减慢)
+                        default: false
+                        cols: 4
+                x-order: 15
+                cols: 4
+                hidden:
+                    conditions:
+                        - 
+                            path: train/framework_type
+                            value: deepspeed
+                    operator: not
+        x-order: 1
+    params:
+        type: object
+        title: 参数配置
+        properties:
+            stage:
+                type: string
+                title: 微调方法(Finetuning method)
+                default: sft
+                enum:
+                    - pt
+                    - sft
+                    - rm
+                    - ppo
+                    - dpo
+                    - kto
+                    - orpo
+                x-order: 1
+                x-enum:
+                    - 
+                        text: Pre-Training
+                        value: pt
+                    - 
+                        text: Supervised Fine-Tuning
+                        value: sft
+                    - 
+                        text: Reward Modeling
+                        value: rm
+                    - 
+                        text: KTO
+                        value: kto
+                    - 
+                        text: PPO
+                        value: ppo
+                    - 
+                        text: DPO
+                        value: dpo
+                    - 
+                        text: ORPO
+                        value: orpo
+            dataset_dir_name:
+                description: 平台中的数据集目录
+                type: string
+                title: 数据目录(dataset_dir)
+                x-order: 2
+                x-remote-enum:
+                    table:
+                        columns:
+                            - 
+                                description: 数据集名称
+                                jsonPath: $.displayName
+                                title: 名称
+                                type: string
+                            - 
+                                description: 数据集详情
+                                jsonPath: $.description
+                                title: 描述
+                                type: string
+                            - 
+                                description: 是否公开
+                                jsonPath: $.public
+                                title: 公开
+                                type: boolean
+                        http:
+                            jsonPath: $.data.list
+                            url: '/api/v1/pai/tenants/{.tenant}/regions/{.region}/datasets?page=1&size=1000'
+                        key: $.name
+            dataset:
+                description: 数据目录中的文件 dataset_info.json
+                type: string
+                title: 数据集(dataset)
+                default: default
+                x-order: 3
+            val_size:
+                description: 验证集占全部样本的百分比
+                type: number
+                title: 验证集比例(Val size)
+                default: 0
+                maximum: 1
+                minimum: 0
+                x-order: 4
+                step: 0.001
+            max_samples:
+                type: integer
+                title: 训练样本数量(Max samples)
+                default: 100000
+                x-order: 5
+            template:
+                description: 构建提示词时使用的模板
+                type: string
+                title: 提示模板(template)
+                default: llama3
+                maxLength: 50
+                minLength: 0
+                enum:
+                    - baichuan2
+                    - chatglm3
+                    - glm4
+                    - cohere
+                    - cpm
+                    - deepseek
+                    - default
+                    - index
+                    - falcon
+                    - granite3
+                    - gemma
+                    - intern2
+                    - pixtral
+                    - llama2
+                    - llama3
+                    - mllama
+                    - llava
+                    - llava_next
+                    - llava_next_video
+                    - telechat2
+                    - mistral
+                    - paligemma
+                    - phi
+                    - qwen
+                    - qwen2_vl
+                    - xverse
+                    - yi
+                    - yi_vl
+                    - yuan
+                x-order: 6
+            cutoff_len:
+                description: 单条数据的长度
+                type: integer
+                title: 序列长度(Cutoff length)
+                default: 4096
+                x-order: 7
+            learning_rate:
+                description: AdamW 的初始学习率
+                type: number
+                title: 学习率(Learning rate)
+                default: 0.00003
+                x-order: 8
+            num_train_epochs:
+                description: 控制训练过程中的迭代轮数。
+                type: integer
+                title: 迭代轮次(Epochs)
+                default: 10
+                x-order: 9
+            gradient_accumulation_steps:
+                type: integer
+                title: 梯度累积步数(Gradient accumulation)
+                default: 8
+                maximum: 1024
+                minimum: 0
+                x-order: 10
+            per_device_train_batch_size:
+                type: integer
+                title: 批处理大小(Batch size)
+                default: 2
+                maximum: 64
+                minimum: 1
+                x-order: 11
+            lr_scheduler_type:
+                type: string
+                title: 学习率调度器(LR scheduler)
+                default: cosine
+                enum:
+                    - linear
+                    - cosine
+                    - cosine_with_restarts
+                    - polynomial
+                    - constant
+                    - constant_with_warmup
+                    - inverse_sqrt
+                    - reduce_lr_on_plateau
+                    - cosine_with_min_lr
+                x-order: 12
+            compute_type:
+                type: string
+                title: 混合精度训练(Compute type)
+                default: fp16
+                enum:
+                    - fp16
+                    - bf16
+                    - fp32
+                    - pure_bf16
+                x-order: 13
+            logging_steps:
+                type: integer
+                title: 日志步长(Logging steps)
+                default: 5
+                maximum: 996
+                minimum: 1
+                x-order: 14
+                step: 5
+            save_steps:
+                type: integer
+                title: CheckPoint步长(Save steps)
+                default: 256
+                enum:
+                    - 64
+                    - 128
+                    - 256
+                    - 512
+                    - 1024
+                    - 2048
+                    - 4096
+                x-order: 15
+                step: 100
+            optim:
+                type: string
+                title: 优化器(Optimizer)
+                default: adamw_torch
+                enum:
+                    - adamw_torch
+                    - adamw_8bit
+                    - adafactor
+                    - OneBitAdam
+                    - Lamb
+                x-enum:
+                    - 
+                        value: adamw_torch
+                    - 
+                        value: adamw_8bit
+                    - 
+                        value: adafactor
+                    - 
+                        text: OneBitAdam(deepspeep Only)
+                        value: OneBitAdam
+                    - 
+                        text: Lamb(deepspeep Only)
+                        value: Lamb
+                x-order: 16
+            lora:
+                type: object
+                title: LoRA 配置
+                properties:
+                    lora_rank:
+                        description: LoRA 矩阵的秩
+                        type: integer
+                        title: LoRA Rank
+                        default: 8
+                        maximum: 1024
+                        minimum: 1
+                        x-order: 1
+                    lora_alpha:
+                        description: LoRA 缩放系数
+                        type: integer
+                        title: LoRA alpha
+                        default: 16
+                        maximum: 2048
+                        minimum: 1
+                        x-order: 2
+                    lora_dropout:
+                        description: LoRA 权重随机丢率
+                        type: number
+                        title: LoRA dropout
+                        default: 0
+                        maximum: 1
+                        minimum: 0
+                        x-order: 3
+                        step: 0.01
+                    loraplus_lr_ratio:
+                        description: LoRA中B矩阵的LR比
+                        type: number
+                        title: LoRA+ LR ratio
+                        default: 0
+                        maximum: 64
+                        minimum: 0
+                        x-order: 4
+                        step: 0.01
+                    use_rslora:
+                        description: 使用 LoRA 层的秩稳定缩放因子
+                        type: boolean
+                        title: Use rslora
+                        default: false
+                        x-order: 5
+                    use_dora:
+                        description: 使用权重分解的 LoRA
+                        type: boolean
+                        title: Use DoRA
+                        default: false
+                        x-order: 6
+                x-order: 17
+                cors: 12
+                hidden:
+                    conditions:
+                        - 
+                            path: train/finetuning_type
+                            value: lora
+                    operator: not
+            qlora:
+                type: object
+                title: QLoRA配置
+                properties:
+                    use_qlora:
+                        type: boolean
+                        title: 启用QLoRA
+                        default: false
+                        x-order: 1
+                    quantization_method:
+                        title: 量化类型
+                        type: string
+                        default: bitsandbytes
+                        enum:
+                            - bitsandbytes
+                            - hqq
+                            - eetq
+                        x-order: 2
+                    quantization_bit:
+                        title: 量化精度 bit
+                        type: integer
+                        default: 8
+                        enum:
+                            - 8
+                            - 4
+                        x-order: 3
+            rlhf:
+                type: object
+                title: RLHF配置
+                properties:
+                    use_rlhf:
+                        description: 仅在 PPO 模式下有效
+                        type: boolean
+                        title: 启用RLHF
+                        default: false
+                        x-order: 1
+                    
+                        
+            badam:
+                type: object
+                title: BAdam优化器配置
+                properties:
+                    use_badam:
+                        description: 仅在调优类型为full模式下生效
+                        type: boolean
+                        title: 启用BAdam优化器
+                        default: false
+                        x-order: 1
+                    badam_mode:
+                        type: string
+                        title: 'BAdam优化器模式,逐层或者按比例'
+                        default: layer
+                        enum:
+                            - layer
+                            - ratio
+                        x-order: 2
+                    badam_switch_mode:
+                        type: string
+                        title: 分层BAdam的拣选块更新策略
+                        default: random
+                        enum:
+                            - random
+                            - ascending
+                            - descending
+                            - fixed
+                        x-order: 3
+                    badam_switch_interval:
+                        title: 分层BAdam的拣选块更新策略的间隔
+                        default: 50
+                        maximum: 1024
+                        minimum: 1
+                        x-order: 4
+                        step: 50
+                        tyep: integer
+                    badam_update_ratio:
+                        type: number
+                        title: BAdam优化器按比例更新比率
+                        default: 0.05
+                        maximum: 1
+                        minimum: 0
+                        x-order: 5
+                        step: 0.01
+            galore:
+                type: object
+                title: Galore配置
+                properties:
+                    use_galore:
+                        description: 仅在调优类型为full模式下生效
+                        type: boolean
+                        title: 启用Galore
+                        default: false
+                        x-order: 1
+                    galore_rank:
+                        type: integer
+                        title: Galore矩阵的秩
+                        default: 16
+                        maximum: 1024
+                        minimum: 1
+                        x-order: 2
+                    galore_update_interval:
+                        type: integer
+                        title: Galore矩阵更新间隔
+                        default: 200
+                        maximum: 1024
+                        minimum: 1
+                        x-order: 3
+                    galore_scale:
+                        type: number
+                        title: Galore矩阵缩放系数
+                        default: 0.25
+                        maximum: 1
+                        minimum: 0
+                        step: 0.01
+        additionalProperties: true
+        x-order: 2
+        cols: 3
