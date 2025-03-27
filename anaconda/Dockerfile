@@ -12,10 +12,6 @@ RUN apt-get update && \
     bash /tmp/miniconda.sh -bfp /usr/local && rm -rf /tmp/miniconda.sh
     
 ENV PATH=/usr/local/miniconda3/bin:$PATH
-RUN conda config --add default_channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main && \
-    conda config --add default_channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free && \
-    conda config --add default_channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r && \
-    conda config --set show_channel_urls yes
 COPY conda.sh /conda.sh
 RUN chmod +x /conda.sh
 CMD [/bin/bash]
