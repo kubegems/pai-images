@@ -2,6 +2,13 @@
 set -e
 set -x
 repo=$1
+
+cleanup() {
+  echo "task failed,start cleaning tmp file"
+  rm -rf .git
+  echo "clean finished"
+}
+trap cleanup ERR
 revision=$(git ls-remote "$repo" HEAD | cut -f1)
 echo "Start Downloading from $repo"
 git init .
