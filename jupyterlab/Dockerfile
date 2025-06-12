@@ -10,8 +10,7 @@ COPY ./scripts /init-scripts
 RUN /bin/bash /init-scripts/install-conda.sh
 ENV PATH="${PATH}:/root/anaconda3/bin/"
 
-RUN pip install --break-system-packages --no-cache-dir --default-timeout=1000 elyra jupyter-lsp jupyterlab-sparkmonitor jupyterlab-system-monitor  && \
-    rm -rf /root/.cache/ 
+#RUN pip install --break-system-packages --no-cache-dir --default-timeout=1000 elyra jupyter-lsp jupyterlab-sparkmonitor jupyterlab-system-monitor  && \
 
 VOLUME /datas
 ENV LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver
