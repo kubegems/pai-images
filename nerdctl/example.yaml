@@ -1,0 +1,50 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pod-commit-job
+  namespace: default
+spec:
+  template:
+    spec:
+      hostPID: true
+      hostNetwork: true
+      nodeSelector:
+        kubernetes.io/hostname: k8s-node6
+      restartPolicy: Never
+      containers:
+      - name: commit
+        image: docker.io/xiaoshiai/nerdctl:v2.1.2
+        command:
+        - /bin/sh
+        - -c
+        - |
+          nerdctl --namespace k8s.io commit 48907de8562e970e149f739b150ecaa7521517c14f892d9de47682183ee3e821 xpai-test:link
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - name: containerd-sock
+          mountPath: /run/containerd/containerd.sock
+        - name: containerd-root
+          mountPath: /var/lib/containerd
+        - name: runc-bin
+          mountPath: /usr/bin/runc
+          readOnly: true
+        - name: image-output
+          mountPath: /output
+      volumes:
+      - name: containerd-sock
+        hostPath:
+          path: /run/containerd/containerd.sock
+          type: Socket
+      - name: containerd-root
+        hostPath:
+          path: /var/lib/containerd
+          type: Directory
+      - name: runc-bin
+        hostPath:
+          path: /usr/bin/runc
+          type: File
+      - name: image-output
+        hostPath:
+          path: /tmp/nerdctl-export
+          type: DirectoryOrCreate
