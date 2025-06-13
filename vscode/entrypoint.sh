@@ -11,5 +11,6 @@ AUTH="--auth none"
 if [ -n $PASSWORD ];then
     AUTH="--auth password"
 fi
+/etc/init.d/ssh start
 
 exec /usr/bin/code-server --bind-addr 0.0.0.0:10086 $AUTH -an "$APPNAME" -w "$TITLE" --disable-workspace-trust --disable-update-check  ${DEFAULT_WORKSPACE} "$@"

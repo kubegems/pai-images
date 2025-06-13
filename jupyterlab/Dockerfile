@@ -7,8 +7,10 @@ RUN apt update && \
     rm -rf /var/lib/apt/lists/*
 
 COPY ./scripts /init-scripts
+COPY banner.py /etc/update-motd.d/99-banner
 RUN /bin/bash /init-scripts/install-conda.sh
 ENV PATH="${PATH}:/root/anaconda3/bin/"
+RUN /bin/bash /init-scripts/install-ssh-server.sh
 
 #RUN pip install --break-system-packages --no-cache-dir --default-timeout=1000 elyra jupyter-lsp jupyterlab-sparkmonitor jupyterlab-system-monitor  && \
 
