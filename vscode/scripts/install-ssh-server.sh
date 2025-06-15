@@ -1,10 +1,12 @@
 #!/bin/bash
 
-apt update && apt install -y openssh-server python3-pip
-pip install tabulate
+apt update && apt install -y openssh-server python3-pip locales
+pip install tabulate wcwidth
 
 # 创建 sshd 运行目录
 mkdir -p /var/run/sshd
+locale-gen en_US.UTF-8
+update-locale LANG=en_US.UTF-8
 
 sed -i 's/PasswordAuthentication.*/PasswordAuthentication no/g' /etc/ssh/sshd_config
 

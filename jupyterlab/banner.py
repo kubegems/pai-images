@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 
+# File: banner.py
+# Author: Link Ma <maqing@xiaoshiai.cn>
+# Created: 2025-06-15
+# Version: 1.0.0
+# License: AGPL-2.0
+
 import os
 import subprocess
 from datetime import datetime

@@ -25,6 +25,13 @@ if [ ! -f "/docker_config/init_flag" ]; then
         bash /docker_config/custom_env_init.sh
     fi
     echo  "ok" > /docker_config/init_flag
+
+    rm -rf /etc/update-motd.d/00-header \
+       /etc/update-motd.d/10-help-text \
+       /etc/update-motd.d/50-motd-news \
+       /etc/update-motd.d/60-unminimize \
+       /etc/legal
+    chmod +x /etc/update-motd.d/99-banner
 fi
 ## startup
 # custom startup for user

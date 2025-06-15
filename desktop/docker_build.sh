@@ -8,7 +8,7 @@ CUDA_VERSION=`echo $1 | awk -F '-cu' '{print $2}'`
 echo "ubuntu version:${UBUNTU_VERSION},cuda version:${CUDA_VERSION}"
 
 # check ubuntu version
-if [[(${UBUNTU_VERSION} != "18.04") && (${UBUNTU_VERSION} != "20.04") && (${UBUNTU_VERSION} != "22.04")]];then
+if [[(${UBUNTU_VERSION} != "18.04") && (${UBUNTU_VERSION} != "20.04") && (${UBUNTU_VERSION} != "22.04") && (${UBUNTU_VERSION} != "24.04")]];then
     echo "Invalid ubuntu version:${UBUNTU_VERSION}"
     exit -1
 fi
@@ -21,7 +21,7 @@ else
 fi
 echo ${BASE_IMAGE}
 
-docker pull ${BASE_IMAGE}
+#docker pull ${BASE_IMAGE}
 if [[ $? != 0 ]]; then 
     echo "Failed to pull docker image '${BASE_IMAGE}'"
     exit -2
@@ -38,7 +38,7 @@ docker buildx build ubuntu-desktop --file ubuntu-desktop/${UBUNTU_VERSION}/Docke
              --build-arg BASE_IMAGE=${BASE_IMAGE} \
              --tag registry.cn-hangzhou.aliyuncs.com/xiaoshiai/ubuntu-desktop:${DOCKER_TAG} \
              --tag docker.io/xiaoshiai/ubuntu-desktop:${DOCKER_TAG} \
-             --platform linux/arm64 \
+             --platform linux/amd64,linux/arm64 \
 	     --push
 if [[ $? != 0 ]]; then 
     echo "Failed to build docker image 'ubuntu-desktop:${DOCKER_TAG}'"

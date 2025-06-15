@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 
+# File: banner.py
+# Author: Link Ma <maqing@xiaoshiai.cn>
+# Created: 2025-06-15
+# Version: 1.0.0
+# License: AGPL-2.0
+
 import os
 import subprocess
 from datetime import datetime
@@ -102,7 +108,7 @@ try:
                 cuda = cuda_raw.split("CUDA Version:")[1].split()[0]
             except IndexError:
                 cuda = "N/A"
-    else: 
+    else:
         gpu = "N/A"
         cuda = "N/A"
 except subprocess.CalledProcessError:
@@ -119,24 +125,32 @@ print("系统配置")
 print(tabulate([values], headers=headers, tablefmt="grid"))
 
 # 表格 2：JuiceFS 挂载信息
-juicefs_lines = run("df -h | grep '^JuiceFS:' || true").splitlines()
+from wcwidth import wcswidth
+
+def pad_chinese(text, width):
+    text = str(text)
+    actual_width = wcswidth(text)
+    padding = width - actual_width
+    return text + ' ' * max(padding, 0)
+
+# 固定列宽（可以微调）
+col_widths = [20, 10, 10, 10, 8]
+
+headers = ["挂载路径", "总大小", "已用", "可用", "使用率"]
+headers_padded = [pad_chinese(h, col_widths[i]) for i, h in enumerate(headers)]
+
+# 重新采集 JuiceFS 挂载信息
+juicefs_lines = run("df -h | grep -Ei 'juicefs|/datas' || true").splitlines()
 juicefs_table = []
 for line in juicefs_lines:
     parts = line.split()
     if len(parts) >= 6:
-        juicefs_table.append([
-            parts[5],  # 挂载点
-            parts[1],  # 总大小
-            parts[2],  # 已用
-            parts[3],  # 可用
-            parts[4],  # 使用率
-        ])
+        mount_path = parts[-1]
+        size, used, avail, usage = parts[1:5]
+        row_raw = [mount_path, size, used, avail, usage]
+        row_padded = [pad_chinese(row_raw[i], col_widths[i]) for i in range(5)]
+        juicefs_table.append(row_padded)
 
 if juicefs_table:
     print("\n数据卷状态")
-    print(tabulate(
-        juicefs_table,
-        headers=["挂载路径", "总大小", "已用", "可用", "使用率"],
-        tablefmt="grid"
-    ))
-print()
+    print(tabulate(juicefs_table, headers=headers_padded, tablefmt="grid"))
