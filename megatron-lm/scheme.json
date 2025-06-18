@@ -1,0 +1,403 @@
+{
+  "type": "object",
+  "properties": {
+    "train": {
+      "type": "object",
+      "title": "数据集 & SKU 配置",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "title": "SKU规格",
+          "x-order": 0,
+          "x-sku-enum": {
+            "type": "gpu"
+          },
+          "cols": 6
+        },
+        "dataset_dir_name": {
+          "description": "预训练数据需要提前做数据处理，需要Megatron-LM 支持的数据集",
+          "type": "string",
+          "title": "数据集",
+          "x-order": 1,
+          "x-remote-enum": {
+            "table": {
+              "columns": [
+                {
+                  "description": "数据集名称",
+                  "jsonPath": "$.displayName",
+                  "title": "名称",
+                  "type": "string"
+                },
+                {
+                  "description": "数据集详情",
+                  "jsonPath": "$.description",
+                  "title": "描述",
+                  "type": "string"
+                },
+                {
+                  "description": "是否公开",
+                  "jsonPath": "$.public",
+                  "title": "公开",
+                  "type": "boolean"
+                }
+              ],
+              "http": {
+                "jsonPath": "$.data.list",
+                "url": "/api/v1/pai/tenants/{.tenant}/regions/{.region}/datasets?page=1&size=1000"
+              },
+              "key": "$.name"
+            }
+          }
+        },
+        "checkpointPath": {
+          "description": "用于保存模型checkpoint的目录路径",
+          "type": "string",
+          "title": "Checkpoint保存路径",
+          "default": "/workspace/output/ckpt",
+          "x-order": 2
+        },
+        "output": {
+          "type": "object",
+          "title": "模型输出设置",
+          "properties": {
+            "workspaces": {
+              "type": "string",
+              "title": "选择工作空间，用于保存预训练的输出目录(默认/workspace/output/ckpt)",
+              "x-editable": false,
+              "x-order": 1,
+              "x-remote-enum": {
+                "table": {
+                  "columns": [
+                    {
+                      "description": "名称",
+                      "jsonPath": "$.displayName",
+                      "title": "名称",
+                      "type": "string"
+                    },
+                    {
+                      "description": "详情",
+                      "jsonPath": "$.description",
+                      "title": "描述",
+                      "type": "string",
+                      "width": 400
+                    },
+                    {
+                      "description": "创建人",
+                      "jsonPath": "$.creator",
+                      "title": "创建人",
+                      "type": "string"
+                    }
+                  ],
+                  "http": {
+                    "jsonPath": "$.data.list",
+                    "url": "/api/v1/pai/tenants/{.tenant}/regions/{.region}/workspaces?page=1&size=1000"
+                  },
+                  "key": "$.name"
+                }
+              }
+            },
+            "subPath": {
+              "type": "string",
+              "title": "工作空间子路径(选填)"
+            }
+          },
+          "x-order": 2
+        },
+        "gpusPerNode": {
+          "description": "每一个节点（服务器）上使用的GPU数量",
+          "type": "integer",
+          "title": "每节点GPU数",
+          "default": 1,
+          "x-order": 3
+        },
+        "mergeFile": {
+          "description": "Tokenizer BPE或者分词合并文件路径",
+          "type": "string",
+          "title": "Merge文件",
+          "default": "/workspace/datasets/data/gpt2-merges.txt",
+          "x-order": 4
+        },
+        "vocabFile": {
+          "description": "Tokenizer使用的vocab词表json文件路径",
+          "type": "string",
+          "title": "词表文件",
+          "default": "/workspace/datasets/data/gpt2-vocab.json",
+          "x-order": 4
+        },
+        "masterAddr": {
+          "description": "分布式训练时使用的主节点的主机地址（hostname/IP）",
+          "type": "string",
+          "title": "主节点地址",
+          "default": "localhost",
+          "x-order": 4
+        },
+        "tensorboardLogsPath": {
+          "description": "Tensorboard训练和评估日志存放路径",
+          "type": "string",
+          "title": "Tensorboard日志路径",
+          "default": "/workspace/output/logs",
+          "x-order": 4
+        },
+        "dataPath": {
+          "description": "预训练数据的路径",
+          "type": "string",
+          "title": "数据路径",
+          "default": "/workspace/datasets/data/meg-gpt2_text_document",
+          "x-order": 4
+        },
+        "masterPort": {
+          "description": "分布式训练端口号，与masterAddr一组用于通信",
+          "type": "integer",
+          "title": "主节点端口",
+          "default": 6000,
+          "x-order": 5
+        },
+        "numNodes": {
+          "description": "分布式集群中的节点总数",
+          "type": "integer",
+          "title": "节点数",
+          "default": 1,
+          "x-order": 6
+        },
+        "nodeRank": {
+          "description": "当前节点在集群中的编号（从0开始）",
+          "type": "integer",
+          "title": "节点序号",
+          "default": 0,
+          "x-order": 7
+        }
+      },
+      "x-order": 1
+    },
+    "gptparams": {
+      "type": "object",
+      "title": "GPT模型参数配置",
+      "properties": {
+        "numLayers": {
+          "description": "Transformer网络堆叠的层数",
+          "type": "integer",
+          "title": "模型层数",
+          "default": 12,
+          "x-order": 1
+        },
+        "hiddenSize": {
+          "description": "Transformer隐藏层和特征表示的维数",
+          "type": "integer",
+          "title": "隐藏层大小",
+          "default": 512,
+          "x-order": 2
+        },
+        "numAttentionHeads": {
+          "description": "多头自注意力机制中的head数",
+          "type": "integer",
+          "title": "多头注意力数",
+          "default": 8,
+          "x-order": 3
+        },
+        "seqLength": {
+          "description": "每次训练接收的最大token数（即最大上下文长度）",
+          "type": "integer",
+          "title": "序列长度",
+          "default": 1024,
+          "x-order": 4
+        },
+        "maxPositionEmbeddings": {
+          "description": "最大可嵌入的位置编码长度",
+          "type": "integer",
+          "title": "最大位置编码",
+          "default": 1024,
+          "x-order": 5
+        },
+        "attentionBackend": {
+          "description": "自注意力算子的后端类型，可以是auto、flash等，选择优化的注意力实现方式",
+          "type": "string",
+          "title": "Attention后端",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "flash",
+            "fused",
+            "unfused",
+            "local"
+          ],
+          "x-order": 6
+        }
+      },
+      "additionalProperties": true,
+      "x-order": 2,
+      "cols": 6
+    },
+    "parallelParams": {
+      "type": "object",
+      "title": "并行参数配置",
+      "properties": {
+        "pipelineModelParallelSize": {
+          "description": "Transformer整体的pipeline分为多少块流水线(纵向分块缩短显存压力)",
+          "type": "integer",
+          "title": "流水线并行大小",
+          "default": 1
+        },
+        "tensorModelParallelSize": {
+          "description": "Transformer每层参数进行张量并行的分块数（横向），即几卡一起算一个整个假的大参数矩阵",
+          "type": "integer",
+          "title": "张量并行大小",
+          "default": 1
+        }
+      },
+      "additionalProperties": true,
+      "x-order": 3,
+      "cols": 12
+    },
+    "params": {
+      "type": "object",
+      "title": "训练参数配置",
+      "properties": {
+        "microBatchSize": {
+          "description": "此进程每次参与前向反向传播的样本数（进程内的小批次大小）",
+          "type": "integer",
+          "title": "微批大小",
+          "default": 4,
+          "x-order": 1
+        },
+        "globalBatchSize": {
+          "description": "所有进程整体上参与一个更新step的总样本数量",
+          "type": "integer",
+          "title": "全局批大小",
+          "default": 8,
+          "x-order": 2
+        },
+        "tokenizerType": {
+          "description": "用于输入文本处理的分词器类别",
+          "type": "string",
+          "title": "分词器类型",
+          "default": "GPT2BPETokenizer",
+          "enum": [
+            "GPT2BPETokenizer",
+            "BertWordPieceLowerCase",
+            "BertWordPieceCase",
+            "SentencePieceTokenizer",
+            "GPTSentencePieceTokenizer",
+            "HuggingFaceTokenizer",
+            "Llama2Tokenizer",
+            "TikTokenizer",
+            "MultimodalTokenizer",
+            "NullTokenizer",
+            "NullMultimodalTokenizer",
+            "SFTTokenizer"
+          ],
+          "x-order": 3
+        },
+        "adamBeta1": {
+          "description": "Adam优化器超参数beta1，决定一阶矩估计（平均值）的滑动平均",
+          "type": "number",
+          "title": "Adam Beta1",
+          "default": 0.9
+        },
+        "adamBeta2": {
+          "description": "Adam优化器超参数beta2，决定二阶矩估计（方差）的滑动平均",
+          "type": "number",
+          "title": "Adam Beta2",
+          "default": 0.95
+        },
+        "clipGrad": {
+          "description": "防止梯度爆炸的全局范数最大值",
+          "type": "number",
+          "title": "梯度裁剪",
+          "default": 1
+        },
+        "evalInterval": {
+          "description": "多少训练步评估（validation）一次",
+          "type": "integer",
+          "title": "评估间隔",
+          "default": 1000
+        },
+        "evalIters": {
+          "description": "每训练evalInterval次step后，连续多少步做模型评估",
+          "type": "integer",
+          "title": "评估步数",
+          "default": 10
+        },
+        "fp16": {
+          "description": "是否启用半精度训练，通常显示为命令行参数如--fp16",
+          "type": "boolean",
+          "title": "是否使用FP16",
+          "default": true
+        },
+        "initMethodStd": {
+          "description": "参数初始化时W服从的正态分布标准差",
+          "type": "number",
+          "title": "初始化标准差",
+          "default": 0.006
+        },
+        "logInterval": {
+          "description": "每隔多少step打印一次log",
+          "type": "integer",
+          "title": "日志间隔",
+          "default": 100
+        },
+        "lr": {
+          "description": "训练时初始学习率",
+          "type": "number",
+          "title": "学习率",
+          "default": 0.00006
+        },
+        "lrDecayIters": {
+          "description": "触发学习率decay操作的总步数",
+          "type": "integer",
+          "title": "学习率衰减步数",
+          "default": 1000
+        },
+        "lrDecayStyle": {
+          "description": "训练过程学习率调整方式，比如'cosine'余弦设计",
+          "type": "string",
+          "title": "学习率衰减方式",
+          "default": "cosine",
+          "enum": [
+            "cosine",
+            "linear",
+            "constant"
+          ]
+        },
+        "lrWarmupFraction": {
+          "description": "前若干迭代step的初始学习率warmup比例 (0~1之间)",
+          "type": "number",
+          "title": "学习率预热比例",
+          "default": 0.001
+        },
+        "minLr": {
+          "description": "学习率最小边界，不会降到0",
+          "type": "number",
+          "title": "最小学习率",
+          "default": 0.000006
+        },
+        "saveInterval": {
+          "description": "训练流程中模型checkpoint的保存间隔（迭代数）",
+          "type": "integer",
+          "title": "保存间隔",
+          "default": 1000
+        },
+        "split": {
+          "description": "用于切分数据集为训练集/评估集/测试集比例",
+          "type": "string",
+          "title": "数据集划分",
+          "default": "949,50,1"
+        },
+        "trainIters": {
+          "description": "训练主过程总迭代步数",
+          "type": "integer",
+          "title": "训练迭代数",
+          "default": 1000
+        },
+        "weightDecay": {
+          "description": "训练时L2正则化（权重衰减因子），促进模型泛化",
+          "type": "number",
+          "title": "权重衰减",
+          "default": 0.1
+        }
+      },
+      "additionalProperties": true,
+      "x-order": 4,
+      "cols": 12
+    }
+  }
+}

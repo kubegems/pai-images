@@ -1,0 +1,97 @@
+labels:
+  llm-job-type: tuning
+config:
+  roles:
+  - name: job
+    image: "registry.cn-hangzhou.aliyuncs.com/xiaoshiai/megatron-lm:beta1"
+    annotations:
+       pai.kubegems.io/job-tensorboard-logdir: /workspace/output
+    replicas: 1
+    sku: {{ .Values.train.sku }}
+    shmSize: 8Gi
+    env:
+      - name: GPUS_PER_NODE
+        value: "{{ .Values.train.gpusPerNode }}"
+      - name: MASTER_ADDR
+        value: "{{ .Values.train.masterAddr }}"
+      - name: MASTER_PORT
+        value: "{{ .Values.train.masterPort }}"
+      - name: NUM_NODES
+        value: "{{ .Values.train.numNodes }}"
+      - name: NODE_RANK
+        value: "{{ .Values.train.nodeRank }}"
+      - name: CHECKPOINT_PATH
+        value: "{{ .Values.train.checkpointPath }}"
+      - name: TENSORBOARD_LOGS_PATH
+        value: "{{ .Values.train.tensorboardLogsPath }}"
+      - name: VOCAB_FILE
+        value: "{{ .Values.train.vocabFile }}"
+      - name: MERGE_FILE
+        value: "{{ .Values.train.mergeFile }}"
+      - name: DATA_PATH
+        value: "{{ .Values.train.dataPath }}"
+      - name: NUM_LAYERS
+        value: "{{ .Values.gptparams.numLayers }}"
+      - name: HIDDEN_SIZE
+        value: "{{ .Values.gptparams.hiddenSize }}"
+      - name: NUM_ATTENTION_HEADS
+        value: "{{ .Values.gptparams.numAttentionHeads }}"
+      - name: SEQ_LENGTH
+        value: "{{ .Values.gptparams.seqLength }}"
+      - name: MAX_POSITION_EMBEDDINGS
+        value: "{{ .Values.gptparams.maxPositionEmbeddings }}"
+      - name: ATTENTION_BACKEND
+        value: "{{ .Values.gptparams.attentionBackend }}"
+      - name: MICRO_BATCH_SIZE
+        value: "{{ .Values.params.microBatchSize }}"
+      - name: GLOBAL_BATCH_SIZE
+        value: "{{ .Values.params.globalBatchSize }}"
+      - name: TOKENIZER_TYPE
+        value: "{{ .Values.params.tokenizerType }}"
+      - name: TRAIN_ITERS
+        value: "{{ .Values.params.trainIters }}"
+      - name: WEIGHT_DECAY
+        value: "{{ .Values.params.weightDecay }}"
+      - name: ADAM_BETA1
+        value: "{{ .Values.params.adamBeta1 }}"
+      - name: ADAM_BETA2
+        value: "{{ .Values.params.adamBeta2 }}"
+      - name: INIT_METHOD_STD
+        value: "{{ .Values.params.initMethodStd }}"
+      - name: CLIP_GRAD
+        value: "{{ .Values.params.clipGrad }}"
+      {{- if .Values.params.fp16 }}
+      - name: FP16
+        value: --fp16
+      {{- end }}
+      - name: LR
+        value: "{{ .Values.params.lr }}"
+      - name: LR_DECAY_STYLE
+        value: "{{ .Values.params.lrDecayStyle }}"
+      - name: MIN_LR
+        value: "{{ .Values.params.minLr }}"
+      - name: LR_WARMUP_FRACTION
+        value: "{{ .Values.params.lrWarmupFraction }}"
+      - name: LR_DECAY_ITERS
+        value: "{{ .Values.params.lrDecayIters }}"
+      - name: TENSOR_MODEL_PARALLEL_SIZE
+        value: "{{ .Values.parallelParams.tensorModelParallelSize }}"
+      - name: PIPELINE_MODEL_PARALLEL_SIZE
+        value: "{{ .Values.parallelParams.pipelineModelParallelSize }}"
+      - name: SPLIT
+        value: "{{ .Values.params.split }}"
+      - name: LOG_INTERVAL
+        value: "{{ .Values.params.logInterval }}"
+      - name: SAVE_INTERVAL
+        value: "{{ .Values.params.saveInterval }}"
+      - name: EVAL_INTERVAL
+        value: "{{ .Values.params.evalInterval }}"
+      - name: EVAL_ITERS
+        value: "{{ .Values.params.evalIters }}"
+    volumeMountSets:
+    - name: {{ .Values.train.dataset_dir_name }}
+      kind: dataset
+      targetPath: /workspace/datasets
+    - name: {{ .Values.train.output.workspaces }}
+      kind: workspace
+      targetPath: /workspace/output
