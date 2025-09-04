@@ -19,6 +19,12 @@ fi
 if [ -z "$dest" ]; then
     dest=.
 fi
+
+# it make git config access $HOME/.gitconfig, but in some env, $HOME is not writable
+# so we set HOME to /tmp
+export HOME=/tmp
+
+git config --global --add safe.directory "$dest"
 echo "Downloading $repo#$revision to $dest"
 git init "$dest"
 cd "$dest"

@@ -4,9 +4,17 @@ set -x
 repo=$1
 revision=$(git ls-remote "$repo" HEAD | cut -f1)
 echo "Start Downloading from $repo"
+
+# it make git config access $HOME/.gitconfig, but in some env, $HOME is not writable
+# so we set HOME to /tmp
+export HOME=/tmp
+
+git config --global --add safe.directory "$PWD"
 git init .
 git remote add origin "$repo" || git remote set-url origin "$repo"
 git fetch --depth=1 --force origin "$revision"
+# remove .git/index.lock if it exists
+rm -f .git/index.lock
 git checkout -f "$revision"
 if command -v git-lfs; then
     git lfs fetch origin "$revision"
