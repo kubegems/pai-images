@@ -12,6 +12,7 @@ RUN apt-get update && \
     bash /tmp/miniconda.sh -bfp /usr/local && rm -rf /tmp/miniconda.sh
     
 ENV PATH=/usr/local/miniconda3/bin:$PATH
-COPY conda.sh /conda.sh
-RUN chmod +x /conda.sh
+WORKDIR /datas
+COPY conda.sh /datas/conda.sh
+RUN chmod +x /datas/conda.sh
 CMD [/bin/bash]

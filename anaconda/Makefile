@@ -1,4 +1,4 @@
-VERSION=v0.0.4
+VERSION=latest
 build:
 	docker buildx build \
 	--platform=linux/amd64,linux/arm64   \
