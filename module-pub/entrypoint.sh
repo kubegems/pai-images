@@ -16,16 +16,14 @@ fi
 if [ -z "$dest" ]; then
     dest=.
 fi
-cleanup() {
-    echo "clear .git/"
-    rm -rf .git/
-}
-trap cleanup EXIT
 
 if [ -z "$branch" ]; then
     branch="main"
 fi
 
+export HOME=/tmp
+
+git config --global --add safe.directory "$dest"
 git config --global user.email "xiaoshiai@xiaoshiai.cn"
 git config --global user.name "xiaoshiai"
 echo "Git initializing $dest"
@@ -47,4 +45,5 @@ else
     echo "Pushing to $repo"
     git push -u origin "$branch"
 fi
+rm -rf .git/
 echo "Push Complete"
